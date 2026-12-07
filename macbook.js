@@ -4,15 +4,35 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const baseAnchor = .73;
 
-async function replaceWallpaper(lid) {
-    // This mesh is the display panel; the lid and bezel use separate materials.
-    const display = lid.getObjectByName('TqWsnNZeaiebqoe');
-    if (!display?.isMesh) return;
+async function loadContributionTexture() {
+    const endpoint = 'https://github-contributions-api.jogruber.de/v4/abcd1234davidchen?y=last';
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(3500) });
+    if (!response.ok) throw new Error(`Contribution API returned ${response.status}`);
+    const { contributions } = await response.json();
+    const dates = contributions.map(({ date, level }) => [Date.parse(date), level]);
+    const latest = Math.max(...dates.map(([date]) => date));
+    if (!Number.isFinite(latest)) throw new Error('Missing contribution dates');
 
-    const source = new URL('./src/contributions.png', import.meta.url);
-    const texture = await new THREE.TextureLoader().loadAsync(source.href);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    display.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
+    const levels = new Map(dates);
+    const dayMs = 86400000;
+    const start = latest - (new Date(latest).getUTCDay() + 70) * dayMs;
+    const colors = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
+    const image = document.createElement('canvas');
+    image.width = 1100;
+    image.height = 700;
+    const context = image.getContext('2d');
+    context.fillStyle = '#0d1117';
+    context.fillRect(0, 0, image.width, image.height);
+
+    for (let day = 0; day < 77; day++) {
+        const color = colors[levels.get(start + day * dayMs)];
+        if (!color) continue;
+        context.fillStyle = color;
+        context.beginPath();
+        context.roundRect(Math.floor(day / 7) * 100 + 2, (day % 7) * 100 + 2, 96, 96, 6);
+        context.fill();
+    }
+    return new THREE.CanvasTexture(image);
 }
 
 export async function loadMacBook(canvas) {
@@ -29,13 +49,23 @@ export async function loadMacBook(canvas) {
     pmrem.dispose();
 
     const source = new URL('./src/macbook-pro-14-in-silver-variant.usdz', import.meta.url);
+    const liveTexture = loadContributionTexture().catch(() => null);
     let hinge;
     try {
         const model = await new USDLoader().loadAsync(source.href);
         // The USDZ's lid pivot is a separate transform from the keyboard chassis.
         hinge = model.getObjectByName('OcueMWjNdolatpO');
         if (!hinge) throw new Error('The MacBook model is missing its lid pivot');
-        await replaceWallpaper(hinge).catch((error) => console.warn('Unable to load the contribution graph:', error));
+        const display = hinge.getObjectByName('TqWsnNZeaiebqoe');
+        if (display?.isMesh) {
+            const snapshot = new URL('./src/contributions.png', import.meta.url);
+            const texture = await liveTexture
+                ?? await new THREE.TextureLoader().loadAsync(snapshot.href).catch(() => null);
+            if (texture) {
+                texture.colorSpace = THREE.SRGBColorSpace;
+                display.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
+            }
+        }
         const bounds = new THREE.Box3().setFromObject(model);
         model.scale.multiplyScalar(31.214 / bounds.getSize(new THREE.Vector3()).x);
         scene.add(model);
