@@ -37,7 +37,7 @@ async function loadContributionTexture() {
 
 export async function loadMacBook(canvas) {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
 
@@ -50,22 +50,14 @@ export async function loadMacBook(canvas) {
 
     const source = new URL('./src/macbook-pro-14-in-silver-variant.usdz', import.meta.url);
     const liveTexture = loadContributionTexture().catch(() => null);
+    let display;
     let hinge;
     try {
         const model = await new USDLoader().loadAsync(source.href);
         // The USDZ's lid pivot is a separate transform from the keyboard chassis.
         hinge = model.getObjectByName('OcueMWjNdolatpO');
         if (!hinge) throw new Error('The MacBook model is missing its lid pivot');
-        const display = hinge.getObjectByName('TqWsnNZeaiebqoe');
-        if (display?.isMesh) {
-            const snapshot = new URL('./src/contributions.png', import.meta.url);
-            const texture = await liveTexture
-                ?? await new THREE.TextureLoader().loadAsync(snapshot.href).catch(() => null);
-            if (texture) {
-                texture.colorSpace = THREE.SRGBColorSpace;
-                display.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
-            }
-        }
+        display = hinge.getObjectByName('TqWsnNZeaiebqoe');
         const bounds = new THREE.Box3().setFromObject(model);
         model.scale.multiplyScalar(31.214 / bounds.getSize(new THREE.Vector3()).x);
         scene.add(model);
@@ -118,5 +110,33 @@ export async function loadMacBook(canvas) {
         lastTurn = turn;
     }
 
+    if (display?.isMesh) {
+        const material = new THREE.MeshBasicMaterial({ toneMapped: false });
+        display.material = material;
+        const applyTexture = (texture) => {
+            if (!texture) return;
+            texture.colorSpace = THREE.SRGBColorSpace;
+            material.map?.dispose();
+            material.map = texture;
+            material.needsUpdate = true;
+            if (lastWidth !== undefined) renderer.render(scene, camera);
+        };
+
+        const snapshot = new URL('./src/contributions.png', import.meta.url);
+        const fallback = new THREE.TextureLoader().loadAsync(snapshot.href).catch(() => null);
+        let liveApplied = false;
+        fallback.then((texture) => {
+            if (liveApplied) texture?.dispose();
+            else applyTexture(texture);
+        });
+        liveTexture.then((texture) => {
+            if (!texture) return;
+            liveApplied = true;
+            applyTexture(texture);
+        });
+    }
+
+    // Compile shaders during model loading, before the first scroll-driven frame.
+    await renderer.compileAsync(scene, camera);
     return { draw, memojiAnchor };
 }
