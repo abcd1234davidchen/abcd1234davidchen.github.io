@@ -57,15 +57,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const memojiEdge = memojiAnchor * slot.width * .8 + 16;
         const laptopAvatarEdge = slot.top + memojiEdge;
         // The existing transform anchors the image at 68%; its visible center is near 47%.
-        const introAvatarEdge = height / 2 + avatarHeight * .21;
-        const avatarEdge = stacked.matches ? laptopAvatarEdge
-            : introAvatarEdge + (laptopAvatarEdge - introAvatarEdge) * lift;
-        introAvatar.style.setProperty('--memoji-edge', `${avatarEdge}px`);
+        const introAvatarEdge = clipBottom / 2 + avatarHeight * .21;
+        const avatarEdge = introAvatarEdge + (laptopAvatarEdge - introAvatarEdge) * lift;
+        introAvatar.style.setProperty('--memoji-offset', `calc(${avatarEdge}px - 68%)`);
     }
 
     function update() {
         scheduled = false;
-        const header = drawModel && stacked.matches ? stage.clientHeight : 0;
+        const header = stacked.matches ? stage.clientHeight : 0;
         const center = (window.innerHeight + header) / 2;
         const current = sections.reduce((active, section, index) => section.getBoundingClientRect().top <= center ? index : active, 0);
         introAvatar.classList.toggle('active', Boolean(drawModel) || current === 0);

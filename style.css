@@ -168,25 +168,25 @@ p.technologies { font-size: .8rem; font-weight: 600; color: var(--text-secondary
 }
 
 body.has-macbook { overflow-x: clip; }
-.has-macbook #avatar-1 {
+#avatar-1 {
     position: absolute;
     top: 0;
     width: min(74%, 370px, 42vh);
-    transform: translate3d(0, calc(var(--memoji-edge, 50vh) - 68%), 0);
+    transform: translate3d(0, var(--memoji-offset, calc(var(--avatar-center, 50vh) - 47%)), 0);
 }
 .section-memoji { display: none; }
 .section-model, .work-model { display: none; }
 @media (max-width: 768px), (max-width: 1050px) and (orientation: portrait) {
-    html:has(.has-macbook) {
+    html {
         --stage-height: min(32svh, 16rem, max(16svh, calc(100svh - 20rem)));
         scroll-padding-top: var(--stage-height);
         scroll-snap-type: none;
     }
-    .has-macbook .laptop-viewport {
+    .laptop-viewport {
         bottom: auto;
         height: var(--stage-height);
     }
-    .has-macbook .avatar-section {
+    .avatar-section {
         position: fixed;
         inset: 0 0 auto;
         z-index: 1;
@@ -195,18 +195,19 @@ body.has-macbook { overflow-x: clip; }
         padding: 0;
         background: var(--background);
     }
-    .has-macbook #avatar-1 {
+    #avatar-1 {
+        --avatar-center: calc(var(--stage-height) / 2);
         max-width: none;
         width: min(46vw, calc(var(--stage-height) * .54));
     }
-    .has-macbook .info-section {
+    .info-section {
         margin-left: 0;
         padding: var(--stage-height) max(2rem, 5vw) 0 max(1.25rem, 5vw);
     }
-    .has-macbook .info-content {
+    .info-content {
         min-height: calc(100svh - var(--stage-height));
         padding-block: clamp(1.25rem, 3vh, 2rem);
         align-items: flex-start;
     }
-    .has-macbook .section-inner { margin-inline: auto; max-width: 42rem; }
+    .section-inner { margin-inline: auto; max-width: 42rem; }
 }
