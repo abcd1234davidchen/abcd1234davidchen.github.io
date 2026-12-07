@@ -10,6 +10,14 @@
     <meta property="og:type" content="website">
     <meta name="color-scheme" content="light dark">
     <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+            }
+        }
+    </script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -37,50 +45,14 @@
                 />
             </picture>
         </div>
-        <div class="avatar-content" id="avatar-2">
-            <picture>
-                <source
-                    media="(max-width: 768px)"
-                    srcset="./src/boarder-2-450.v1.webp"
-                    type="image/webp"
-                />
-                <source
-                    media="(min-width: 769px)"
-                    srcset="./src/boarder-2.v1.webp"
-                    type="image/webp"
-                />
-                <img
-                    src="./src/boarder-2.v1.webp"
-                    alt=""
-                    width="1340"
-                    height="1340"
-                />
-            </picture>
-        </div>
-        <div class="avatar-content" id="avatar-3">
-            <picture>
-                <source
-                    media="(max-width: 768px)"
-                    srcset="./src/boarder-3-450.v1.webp"
-                    type="image/webp"
-                />
-                <source
-                    media="(min-width: 769px)"
-                    srcset="./src/boarder-3.v1.webp"
-                    type="image/webp"
-                />
-                <img
-                    src="./src/boarder-3.v1.webp"
-                    alt=""
-                    width="1340"
-                    height="1340"
-                />
-            </picture>
-        </div>
     </div>
+    <canvas class="laptop-model" aria-hidden="true" hidden></canvas>
     <main class="info-section">
         <section class="info-content" id="intro" aria-labelledby="intro-heading" tabindex="-1">
             <div class="section-inner">
+                <div class="section-model" aria-hidden="true">
+                    <img class="section-memoji" src="./src/boarder-1-450.v1.webp" alt="" width="450" height="450">
+                </div>
                 <header>
                     <h1 id="intro-heading">👋 Hello, I'm David</h1>
                     <p class="subtitle">Computer Science @ NSYSU</p>
@@ -97,6 +69,9 @@
         </section>
         <section class="info-content" id="about" aria-labelledby="about-heading">
             <div class="section-inner">
+                <div class="section-model" aria-hidden="true">
+                    <img class="section-memoji" src="./src/boarder-1-450.v1.webp" alt="" width="450" height="450">
+                </div>
                 <h2 class="section-heading" id="about-heading">💁‍♂️ About Me</h2>
                 <div class="about-block">
                     <h3 class="eyebrow">Education</h3>
@@ -105,7 +80,7 @@
                 <div class="about-block">
                     <h3 class="eyebrow">Experience</h3>
                     <article class="experience">
-                        <h4>R&amp;D Intern</h4>
+                        <h4>Kapito - R&amp;D Intern</h4>
                         <p>Developing software for industrial imaging and defect-inspection systems, including camera integration, image processing workflows, and application interfaces.</p>
                     </article>
                     <article class="experience">
@@ -131,38 +106,43 @@
         </section>
         <section class="info-content" id="work" aria-labelledby="work-heading">
             <div class="section-inner">
-                <h2 class="section-heading" id="work-heading">👨‍💻 Selected Work</h2>
-                <div class="projects-container">
-                    <article class="project">
-                        <div class="project-content">
-                        <h3>VLM-Based Home Safety System</h3>
-                        <p>A privacy-aware home monitoring system exploring vision-language models for recognizing meaningful events from visual inputs.</p>
-                        <p class="technologies">Python · Vision-Language Models · Computer Vision</p>
-                        </div>
-                    </article>
-                    <article class="project">
-                        <a class="project-content project-link" href="https://github.com/nsysu-code-club/NSYSU-AP" target="_blank" rel="noopener noreferrer">
-                        <h3>NSYSU-AP <span aria-hidden="true">↗</span></h3>
-                        <p class="project-context">Primary maintainer</p>
-                        <p>A cross-platform campus application for NSYSU students, providing convenient access to university information and services.</p>
-                        <p class="technologies">Flutter · Dart · Firebase</p>
-                        </a>
-                    </article>
-                    <article class="project">
-                        <a class="project-content project-link" href="https://github.com/abcd1234davidchen/PolStance" target="_blank" rel="noopener noreferrer">
-                        <h3>PolStance <span aria-hidden="true">↗</span></h3>
-                        <p>A political stance classification project exploring transformer-based language models for identifying stance from text.</p>
-                        <p class="technologies">Python · PyTorch · Transformers · NLP</p>
-                        </a>
-                    </article>
-                    <article class="project">
-                        <div class="project-content">
-                        <h3>Autonomous Vehicle</h3>
-                        <p class="project-award">Third Place · 2026</p>
-                        <p>Developed and integrated an autonomous vehicle system as part of a team for the 2026 International Intelligent Robot Competition.</p>
-                        <p class="technologies">ROS 2 · Linux · Python</p>
-                        </div>
-                    </article>
+                <h2 class="section-heading" id="work-heading">Selected Work</h2>
+                <div class="work-layout">
+                    <div class="work-model" aria-hidden="true"></div>
+                    <div class="projects-container">
+                        <article class="project">
+                            <a class="project-content project-link" href="https://github.com/nsysu-code-club/NSYSU-AP" target="_blank" rel="noopener noreferrer">
+                                <h3>NSYSU-AP <span aria-hidden="true">↗</span></h3>
+                                <p class="project-context">Primary maintainer</p>
+                                <p>A cross-platform campus application for NSYSU students, providing convenient access to university information and services.</p>
+                                <p class="technologies">Flutter · Dart · Firebase</p>
+                            </a>
+                        </article>
+
+                        <article class="project">
+                            <a class="project-content project-link" href="https://github.com/abcd1234davidchen/VLM" target="_blank" rel="noopener noreferrer">
+                                <h3>VLM-Based Home Safety System <span aria-hidden="true">↗</span></h3>
+                                <p>A privacy-aware home monitoring system exploring vision-language models for recognizing meaningful events from visual inputs.</p>
+                                <p class="technologies">Python · Vision-Language Models · Computer Vision</p>
+                            </a>
+                        </article>
+
+                        <article class="project">
+                            <a class="project-content project-link" href="https://github.com/abcd1234davidchen/PolStance" target="_blank" rel="noopener noreferrer">
+                                <h3>PolStance <span aria-hidden="true">↗</span></h3>
+                                <p>A political stance classification project exploring transformer-based language models for identifying stance from text.</p>
+                                <p class="technologies">Python · PyTorch · Transformers · NLP</p>
+                            </a>
+                        </article>
+                        <article class="project">
+                            <div class="project-content">
+                                <h3>Autonomous Vehicle</h3>
+                                <p class="project-award">Third Place · 2026</p>
+                                <p>Developed and integrated an autonomous vehicle system as part of a team for the 2026 International Intelligent Robot Competition.</p>
+                                <p class="technologies">ROS 2 · Linux · Python</p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>

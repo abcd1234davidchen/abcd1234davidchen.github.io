@@ -86,7 +86,6 @@ p.technologies { font-size: .8rem; font-weight: 600; color: var(--text-secondary
 @media (min-width: 769px) and (max-width: 1050px) {
     .avatar-section { width: 30%; }
     .info-section { margin-left: 32%; }
-    .projects-container { grid-template-columns: 1fr; grid-auto-rows: auto; }
 }
 @media (max-width: 768px) {
     html { scroll-snap-type: none; }
@@ -97,7 +96,6 @@ p.technologies { font-size: .8rem; font-weight: 600; color: var(--text-secondary
     .info-content { min-height: auto; padding-block: 3rem; }
     #intro { padding-top: 1.5rem; }
     .section-heading { margin-bottom: 1.75rem; }
-    .projects-container { grid-template-columns: 1fr; grid-auto-rows: auto; }
     .scroll { display: none; }
 }
 @media (max-width: 450px) {
@@ -150,4 +148,84 @@ p.technologies { font-size: .8rem; font-weight: 600; color: var(--text-secondary
 
 @media (prefers-reduced-motion: reduce) {
     .section-nav a, .section-nav a::before { transition: none; }
+}
+
+
+.laptop-model {
+    position: fixed;
+    inset: 0 auto auto 0;
+    aspect-ratio: 5 / 4;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body.has-macbook { overflow-x: clip; }
+.has-macbook #avatar-1 {
+    position: absolute;
+    top: var(--memoji-edge, 50%);
+    width: min(74%, 370px, 42vh);
+    transform: translateY(-68%);
+}
+.section-memoji { display: none; }
+.section-model, .work-model { display: none; }
+#work .section-inner { max-width: 650px; }
+.work-layout { container-type: inline-size; }
+.work-layout .projects-container {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    max-width: 620px;
+    gap: clamp(.85rem, 2vw, 1.2rem);
+}
+.work-layout .project {
+    background: color-mix(in srgb, var(--background), var(--card-hover) 38%);
+    border-color: var(--border);
+    box-shadow: 0 .75rem 1.5rem #02071028;
+    aspect-ratio: 1;
+    border-radius: .45rem;
+}
+.work-layout .project-content { padding: clamp(1rem, 3.4cqi, 1.5rem); }
+.work-layout .project h3 { line-height: 1.25; text-wrap: balance; }
+.work-layout .project p { line-height: 1.5; }
+.work-layout .project-link:focus-visible { outline-offset: -4px; }
+.work-layout .project-link:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .16em; }
+@container (max-width: 32rem) {
+    .work-layout .projects-container {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+    .work-layout .project { aspect-ratio: auto; }
+    .work-layout .project-content { height: auto; }
+    .work-layout .project p.technologies { margin-top: .75rem; padding-top: 0; }
+}
+@media (max-width: 768px), (max-width: 1050px) and (orientation: portrait) {
+    html:has(.has-macbook) {
+        --stage-height: min(32svh, 16rem, max(16svh, calc(100svh - 20rem)));
+        scroll-padding-top: var(--stage-height);
+        scroll-snap-type: none;
+    }
+    .has-macbook .avatar-section {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 1;
+        width: 100%;
+        height: var(--stage-height);
+        padding: 0;
+        background: var(--background);
+    }
+    .has-macbook #avatar-1 {
+        max-width: none;
+        width: min(46vw, calc(var(--stage-height) * .54));
+    }
+    .has-macbook .info-section {
+        margin-left: 0;
+        padding: var(--stage-height) max(2rem, 5vw) 0 max(1.25rem, 5vw);
+    }
+    .has-macbook .info-content {
+        min-height: calc(100svh - var(--stage-height));
+        padding-block: clamp(1.25rem, 3vh, 2rem);
+        align-items: flex-start;
+    }
+    .has-macbook .section-inner { margin-inline: auto; max-width: 42rem; }
+    .has-macbook .projects-container { margin-inline: auto; }
 }
