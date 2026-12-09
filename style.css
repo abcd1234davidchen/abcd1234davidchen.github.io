@@ -53,7 +53,9 @@ p + p { margin-top: .8rem; }
 .section-inner { width: 100%; max-width: 900px; min-width: 0; }
 .social-links { display: flex; gap: .65rem; margin-top: 1.8rem; }
 .clickable-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; }
-.clickable-icon:hover { background: var(--card-background); }
+.clickable-icon { transition: transform .2s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
+.social-links:hover .clickable-icon { opacity: .55; }
+.social-links .clickable-icon:hover, .clickable-icon:focus-visible { opacity: 1; transform: translateY(-3px); }
 .contact-icon { width: 28px; height: 28px; }
 .scroll { display: inline-block; margin-top: 2rem; color: var(--text-secondary); font-size: .9rem; text-decoration: none; }
 .about-block + .about-block { margin-top: 2rem; }
@@ -210,4 +212,46 @@ body.has-macbook { overflow-x: clip; }
         align-items: flex-start;
     }
     .section-inner { margin-inline: auto; max-width: 42rem; }
+}
+
+/* 3D Memoji: drawn over the sticker, which stays as the fallback and keeps the layout. */
+.memoji-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.memoji-canvas[hidden] { display: none; }
+#avatar-1.has-memoji picture { visibility: hidden; }
+
+/* A white circle follows the mouse; text inside it turns black (main.js writes the circle). */
+.info-section { position: relative; }
+.pointer-circle {
+    position: fixed; inset: 0; pointer-events: none;
+    background: #fff;
+    -webkit-mask-image: radial-gradient(circle var(--circle-r, 0px) at var(--px, -999px) var(--py, -999px), #000 98%, transparent 100%);
+    mask-image: radial-gradient(circle var(--circle-r, 0px) at var(--px, -999px) var(--py, -999px), #000 98%, transparent 100%);
+    opacity: 0; transition: opacity .2s ease;
+}
+.pointer-circle.is-visible { opacity: 1; }
+.ink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.clickable-icon.inkable { position: relative; }
+.clickable-icon.inkable img { visibility: hidden; }
+.ink-icon {
+    position: absolute; left: 10px; top: 10px; width: 28px; height: 28px;
+    color: var(--text-primary);
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+@media (hover: none) {
+    .pointer-circle { display: none; }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ink { -webkit-text-fill-color: currentColor; background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .clickable-icon { transition: none; }
+    .social-links .clickable-icon:hover { transform: none; }
 }

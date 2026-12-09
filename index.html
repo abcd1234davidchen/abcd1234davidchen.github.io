@@ -24,6 +24,8 @@
 </head>
 <body>
     <a class="skip-link" href="#intro">Skip to content</a>
+    <!-- Below the Memoji and the page text, so the circle sits behind both. -->
+    <div class="pointer-circle" aria-hidden="true"></div>
     <div class="avatar-section" aria-hidden="true">
         <div class="avatar-content active" id="avatar-1">
             <picture>
@@ -44,6 +46,7 @@
                     height="1340"
                 />
             </picture>
+            <canvas class="memoji-canvas" hidden></canvas>
         </div>
     </div>
     <div class="laptop-viewport" aria-hidden="true">
@@ -154,6 +157,6 @@
         <a href="#about" aria-label="About Me" title="About Me"></a>
         <a href="#work" aria-label="Selected Work" title="Selected Work"></a>
     </nav>
-    <script src="main.js" defer></script>
+    <script type="module" src="main.js"></script>
 </body>
 </html>
