@@ -36,6 +36,16 @@ async function loadContributionTexture() {
 }
 
 export async function loadMacBook(canvas) {
+    const source = new URL('./src/macbook-pro-14-in-silver-variant.usdz', import.meta.url);
+    const liveTexture = loadContributionTexture().catch(() => null);
+    const model = await new USDLoader().loadAsync(source.href);
+    // The USDZ's lid pivot is a separate transform from the keyboard chassis.
+    const hinge = model.getObjectByName('OcueMWjNdolatpO');
+    if (!hinge) throw new Error('The MacBook model is missing its lid pivot');
+    const display = hinge.getObjectByName('TqWsnNZeaiebqoe');
+    const bounds = new THREE.Box3().setFromObject(model);
+    model.scale.multiplyScalar(31.214 / bounds.getSize(new THREE.Vector3()).x);
+
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -48,24 +58,7 @@ export async function loadMacBook(canvas) {
     environment.dispose();
     pmrem.dispose();
 
-    const source = new URL('./src/macbook-pro-14-in-silver-variant.usdz', import.meta.url);
-    const liveTexture = loadContributionTexture().catch(() => null);
-    let display;
-    let hinge;
-    try {
-        const model = await new USDLoader().loadAsync(source.href);
-        // The USDZ's lid pivot is a separate transform from the keyboard chassis.
-        hinge = model.getObjectByName('OcueMWjNdolatpO');
-        if (!hinge) throw new Error('The MacBook model is missing its lid pivot');
-        display = hinge.getObjectByName('TqWsnNZeaiebqoe');
-        const bounds = new THREE.Box3().setFromObject(model);
-        model.scale.multiplyScalar(31.214 / bounds.getSize(new THREE.Vector3()).x);
-        scene.add(model);
-    } catch (error) {
-        scene.environment.dispose();
-        renderer.dispose();
-        throw error;
-    }
+    scene.add(model);
 
     const openAngle = hinge.rotation.x;
     const camera = new THREE.OrthographicCamera(-24, 24, 19.2, -19.2, .1, 220);

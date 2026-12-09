@@ -249,8 +249,7 @@ export async function loadMemoji(canvas) {
   resize();
 
   let running = true;
-  renderer.setAnimationLoop(now => {
-    if (!running) { previous = now; return; }
+  function render(now) {
     const dt = Math.min((now - previous) / 1000, .05);
     previous = now;
     const alpha = reducedMotion.matches ? 1 : 1 - Math.exp(-10 * dt);
@@ -305,12 +304,19 @@ export async function loadMemoji(canvas) {
       lastPose = weights;
     }
     renderer.render(scene, camera);
-  });
+  }
+  render(performance.now());
+  renderer.setAnimationLoop(render);
 
   return {
     // Gaze in -1..1 on each axis; positive x looks right, positive y looks down.
     setTarget(x, y) { target.set(THREE.MathUtils.clamp(x, -1, 1), THREE.MathUtils.clamp(y, -1, 1)); },
-    setRunning(value) { running = value; },
+    setRunning(value) {
+      if (running === value) return;
+      running = value;
+      previous = performance.now();
+      renderer.setAnimationLoop(running ? render : null);
+    },
     blink,
     resize
   };
