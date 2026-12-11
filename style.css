@@ -118,8 +118,20 @@ h1 .last { position: absolute; inset: 0; height: 100%; }
 h1 svg { display: block; width: 100%; fill: currentColor; overflow: visible; }
 @media (prefers-reduced-motion: no-preference) {
     h1, .section-heading { transition: scale 320ms cubic-bezier(.22, 1, .36, 1); }
-    .first { transform: translateX(calc(-1 * var(--split, 0px))); }
-    .last { transform: translateX(var(--split, 0px)); }
+    h1 svg { will-change: transform; }
+    .first { --travel: -45vw; }
+    .last { --travel: 45vw; }
+    @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100dvh) {
+        h1 svg {
+            animation: split-name linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0px 100dvh;
+        }
+        @keyframes split-name {
+            from { transform: translateX(0); }
+            to { transform: translateX(var(--travel)); }
+        }
+    }
 }
 .summary { width: min(64vw, max(620px, 112svh), 1260px); gap: clamp(24px, 4vw, 72px); justify-content: space-between; }
 .cta {

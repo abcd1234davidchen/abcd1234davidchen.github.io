@@ -137,8 +137,15 @@ export function enhanceScene(staticPortrait) {
     for (const element of [...sections, stage, introAvatar]) resize.observe(element);
     measureLayout();
 
-    import('./macbook.js')
-        .then(({ loadMacBook }) => loadMacBook(canvas))
+    // Fetch geometry while the browser resolves Three.js and its loader.
+    Promise.all([
+        import('./macbook.js'),
+        fetch(new URL('./src/macbook.glb', import.meta.url)).then(response => {
+            if (!response.ok) throw new Error(`MacBook model returned HTTP ${response.status}`);
+            return response.arrayBuffer();
+        }),
+    ])
+        .then(([{ loadMacBook }, data]) => loadMacBook(canvas, data))
         .then((model) => {
             drawModel = model.draw;
             memojiAnchor = model.memojiAnchor;

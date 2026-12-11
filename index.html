@@ -166,7 +166,14 @@
 
         const sections = [...document.querySelectorAll('.info-content')];
         const links = document.querySelectorAll('.section-nav a');
-        const poster = document.querySelector('.poster');
+        const lines = document.querySelectorAll('h1 svg');
+        const nativeSplit = CSS.supports('animation-timeline: scroll(root)') &&
+            CSS.supports('animation-range: 0px 100dvh');
+        const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+        let sectionStarts = [];
+        let current = 0;
+        let previousProgress;
+
         function sizeHeadings() {
             const ratio = innerWidth / innerHeight;
             const width = 1 + Math.min(.16, Math.max(0, ratio - 1) * .2);
@@ -178,18 +185,36 @@
         sizeHeadings();
         window.addEventListener('resize', sizeHeadings);
 
+        // Only browsers without scroll timelines need JS to move the wordmark.
         function updateNavigation() {
-            const progress = Math.min(1, Math.max(0, scrollY / innerHeight));
-            poster.style.setProperty('--split', progress * 45 + 'vw');
-            const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 2);
-            links.forEach((link, i) => {
-                if (i === active) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-            });
+            const top = scrollY;
+            const active = sectionStarts.findLastIndex(start => start <= top);
+            if (active >= 0 && active !== current) {
+                links[current].removeAttribute('aria-current');
+                links[active].setAttribute('aria-current', 'location');
+                current = active;
+            }
+            if (nativeSplit) return;
+            const progress = motion.matches ? Math.min(1, Math.max(0, top / innerHeight)) : 0;
+            if (progress === previousProgress) return;
+            previousProgress = progress;
+            for (const line of lines) {
+                line.style.transform = progress ? `translateX(calc(var(--travel) * ${progress}))` : '';
+            }
         }
+
+        function measureNavigation() {
+            const origin = scrollY - innerHeight / 2;
+            sectionStarts = sections.map(section => section.getBoundingClientRect().top + origin);
+            updateNavigation();
+        }
+
+        const sectionResize = new ResizeObserver(measureNavigation);
+        for (const section of sections) sectionResize.observe(section);
         window.addEventListener('scroll', updateNavigation, { passive: true });
-        window.addEventListener('resize', updateNavigation);
-        updateNavigation();
+        window.addEventListener('resize', measureNavigation);
+        motion.addEventListener('change', updateNavigation);
+        measureNavigation();
 
         const staticPortrait = matchMedia('(max-width: 760px), (hover: none) and (max-height: 599px), (prefers-reduced-motion: reduce)');
         async function loadScene() {
