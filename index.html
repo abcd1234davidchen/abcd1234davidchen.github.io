@@ -9,277 +9,7 @@
     <meta property="og:description" content="Computer Science student at NSYSU working across software systems and machine learning.">
     <meta property="og:type" content="website">
     <meta name="color-scheme" content="light dark">
-    <style>
-        :root {
-            color-scheme: light dark;
-            --background: #f5f9fc;
-            --text-primary: #142536;
-            --text-secondary: #42576a;
-            --border: #8babbc;
-            --card-background: #ffffff80;
-            --card-hover: #ffffffb8;
-            --focus: #005fa3;
-            --background-image: radial-gradient(at 26% 32%, #48cae477 0px, transparent 50%), radial-gradient(at 79% 67%, #99ccff99 0px, transparent 50%);
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --background: #080e19;
-                --text-primary: #f0f5fb;
-                --text-secondary: #b6c8da;
-                --border: #56758d;
-                --card-background: #0e1c3099;
-                --card-hover: #1c3452b8;
-                --focus: #91d6ff;
-                --background-image: radial-gradient(at 26% 32%, #011641 0px, transparent 50%), radial-gradient(at 79% 67%, #396fa588 0px, transparent 50%);
-            }
-            .contact-icon { filter: invert(1); }
-        }
-        * { box-sizing: border-box; }
-        html { scroll-snap-type: y proximity; scroll-behavior: smooth; scrollbar-width: none; }
-        html::-webkit-scrollbar { display: none; }
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang TC", "Noto Sans TC", sans-serif;
-            color: var(--text-primary);
-            background: var(--background);
-            background-image: var(--background-image);
-            background-attachment: fixed;
-            font-size: 1rem;
-            line-height: 1.65;
-        }
-        a { color: inherit; text-underline-offset: .2em; }
-        a:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; border-radius: 4px; }
-        h1, h2, h3, h4, p { margin: 0; }
-        h1, .section-heading { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.25; letter-spacing: -.035em; }
-        .section-heading { margin-bottom: 2rem; }
-        p + p { margin-top: .8rem; }
-        .subtitle { margin-top: .7rem; color: var(--text-secondary); font-size: 1.15rem; font-weight: 600; }
-        .intro-description { margin-top: 1.8rem; }
-        #intro p { max-width: 58ch; }
-        .avatar-section { position: fixed; left: 0; top: 0; width: 35%; height: 100vh; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-        .avatar-content { visibility: hidden; width: 100%; }
-        .avatar-content.active { visibility: visible; }
-        .avatar-content img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; }
-        .info-section { margin-left: 38%; padding-right: clamp(1.5rem, 4vw, 5rem); }
-        .info-content { min-height: 100vh; display: flex; align-items: center; padding-block: 4rem; scroll-snap-align: start; }
-        .section-inner { width: 100%; max-width: 900px; min-width: 0; }
-        .social-links { display: flex; gap: .65rem; margin-top: 1.8rem; }
-        .clickable-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; }
-        .clickable-icon { transition: transform .2s cubic-bezier(.22, 1, .36, 1), opacity .2s ease; }
-        .social-links:hover .clickable-icon { opacity: .55; }
-        .social-links .clickable-icon:hover, .clickable-icon:focus-visible { opacity: 1; transform: translateY(-3px); }
-        .contact-icon { width: 28px; height: 28px; }
-        .scroll { display: inline-block; margin-top: 2rem; color: var(--text-secondary); font-size: .9rem; text-decoration: none; }
-        .about-block + .about-block { margin-top: 2rem; }
-        .eyebrow { color: var(--text-secondary); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; margin-bottom: .8rem; }
-        .experience + .experience { margin-top: 1.4rem; }
-        .experience h4 { font-size: 1.08rem; line-height: 1.45; margin-bottom: .35rem; }
-        .experience p { max-width: 68ch; }
-        .experience h4 a { text-decoration-thickness: 1px; }
-        .muted, .role, .project-context { color: var(--text-secondary); }
-        .role { font-size: .92rem; }
-        .role + p { margin-top: .3rem; }
-        p.technologies { font-size: .8rem; font-weight: 600; color: var(--text-secondary); line-height: 1.65; margin-top: .8rem; }
-        .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; }
-        .skills dt { font-size: .85rem; font-weight: 650; }
-        .skills dd { margin: .25rem 0 0; color: var(--text-secondary); font-size: .9rem; }
-        .projects-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1rem; }
-        .project { min-width: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--card-background); overflow-wrap: anywhere; }
-        .project-content { display: flex; flex-direction: column; height: 100%; padding: 1.4rem; border-radius: inherit; }
-        .project-link { text-decoration: none; transition: background .18s; }
-        .project-link:hover { background: var(--card-hover); }
-        .project h3 { font-size: 1.12rem; line-height: 1.4; margin-bottom: .8rem; letter-spacing: -.015em; }
-        .project h3 span { color: var(--text-secondary); font-size: .85em; }
-        .project p { font-size: .94rem; }
-        .project .project-context { font-size: .85rem; }
-        .project .project-award { align-self: flex-start; margin: 0 0 .8rem; color: var(--text-secondary); font-size: .8rem; font-weight: 600; }
-        .project-award + p { margin-top: 0; }
-        .project p.technologies { margin-top: auto; padding-top: 1rem; font-size: .78rem; }
-        .skip-link { position: fixed; top: 1rem; left: 1rem; padding: .6rem 1rem; background: var(--background); z-index: 2; transform: translateY(-200%); }
-        .skip-link:focus { transform: none; }
-        @media (min-width: 769px) and (max-width: 1050px) {
-            .avatar-section { width: 30%; }
-            .info-section { margin-left: 32%; }
-            .projects-container { grid-template-columns: 1fr; grid-auto-rows: auto; }
-        }
-        @media (max-width: 768px) {
-            html { scroll-snap-type: none; }
-            .info-section { margin-left: 0; padding: 0 clamp(1.25rem, 5vw, 2.5rem); }
-            .info-content { min-height: auto; padding-block: 3rem; }
-            #intro { padding-top: 1.5rem; }
-            .section-heading { margin-bottom: 1.75rem; }
-            .projects-container { grid-template-columns: 1fr; grid-auto-rows: auto; }
-            .scroll { display: none; }
-        }
-        @media (max-width: 450px) {
-            .skills { grid-template-columns: 1fr; gap: .85rem; }
-            .project-content { padding: 1.2rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .project-link { transition: none; }
-        }
-
-        .section-nav {
-            position: fixed;
-            right: .35rem;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            height: 72px;
-            gap: 2px;
-            z-index: 1;
-        }
-        .section-nav a {
-            width: 32px;
-            flex: 1;
-            min-height: 0;
-            transition: flex-grow 240ms cubic-bezier(.22, 1, .36, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .section-nav a[aria-current] { flex-grow: 2; }
-        .section-nav a::before {
-            content: "";
-            width: 5px;
-            height: 5px;
-            border-radius: 999px;
-            background: var(--text-secondary);
-            opacity: .5;
-            transition: height 240ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease, opacity 180ms ease;
-        }
-        .section-nav a[aria-current]::before { height: 24px; background: var(--text-primary); opacity: 1; }
-        .section-nav a:hover::before { background: var(--focus); opacity: 1; }
-        .section-nav a:focus-visible { outline-offset: -3px; }
-        @media (max-width: 768px) {
-            .section-nav { right: 0; }
-            .section-nav a { width: 24px; }
-            .info-section { padding-right: max(2rem, 5vw); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .section-nav a, .section-nav a::before { transition: none; }
-        }
-
-
-        .laptop-viewport {
-            position: fixed;
-            inset: 0;
-            overflow: clip;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .laptop-model {
-            position: absolute;
-            inset: 0 auto auto 0;
-            aspect-ratio: 5 / 4;
-            will-change: transform;
-        }
-
-        body.has-macbook { overflow-x: clip; }
-        #avatar-1 {
-            position: absolute;
-            top: 0;
-            width: min(74%, 370px, 42vh);
-            transform: translate3d(0, var(--memoji-offset, calc(var(--avatar-center, 50vh) - 47%)), 0);
-        }
-        @media (max-width: 768px), (max-width: 1050px) and (orientation: portrait) {
-            html {
-                --stage-height: min(32svh, 16rem, max(16svh, calc(100svh - 20rem)));
-                scroll-padding-top: var(--stage-height);
-                scroll-snap-type: none;
-            }
-            .laptop-viewport {
-                bottom: auto;
-                height: var(--stage-height);
-            }
-            .avatar-section {
-                position: fixed;
-                inset: 0 0 auto;
-                z-index: 1;
-                width: 100%;
-                height: var(--stage-height);
-                padding: 0;
-                background: var(--background);
-            }
-            #avatar-1 {
-                --avatar-center: calc(var(--stage-height) / 2);
-                max-width: none;
-                width: min(46vw, calc(var(--stage-height) * .54));
-            }
-            .info-section {
-                margin-left: 0;
-                padding: var(--stage-height) max(2rem, 5vw) 0 max(1.25rem, 5vw);
-            }
-            .info-content {
-                min-height: calc(100svh - var(--stage-height));
-                padding-block: clamp(1.25rem, 3vh, 2rem);
-                align-items: flex-start;
-            }
-            .section-inner { margin-inline: auto; max-width: 42rem; }
-        }
-
-        /* The portrait reserves the same square as the optional 3D canvas. */
-        .memoji-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-        .memoji-canvas[hidden] { display: none; }
-        #avatar-1.has-memoji picture { visibility: hidden; }
-        @media (max-width: 768px) and (hover: none) and (pointer: coarse),
-               (max-width: 1050px) and (orientation: portrait) and (hover: none) and (pointer: coarse) {
-            html { scroll-padding-top: 0; }
-            .avatar-section { position: absolute; }
-        }
-
-        @media (hover: none) and (pointer: coarse) {
-            .laptop-viewport, .memoji-canvas { display: none; }
-            #avatar-1 {
-                visibility: visible;
-                opacity: 1 !important;
-                --memoji-offset: calc(var(--avatar-center, 50vh) - 47%) !important;
-            }
-            #avatar-1.has-memoji picture { visibility: visible; }
-        }
-
-        /* A white circle follows the mouse and darkens text underneath it. */
-        .info-section { position: relative; }
-        .pointer-circle {
-            position: fixed; inset: 0 auto auto 0; pointer-events: none;
-            background: radial-gradient(closest-side, #fff 98%, transparent 100%);
-            opacity: 0; transition: opacity .2s ease;
-        }
-        .pointer-circle.is-visible { opacity: 1; }
-        .ink {
-            background-image: linear-gradient(currentColor, currentColor);
-            background-repeat: no-repeat;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .clickable-icon.inkable { position: relative; }
-        .clickable-icon.inkable img { visibility: hidden; }
-        .ink-icon {
-            position: absolute; left: 10px; top: 10px; width: 28px; height: 28px;
-            color: var(--text-primary);
-            background-color: currentColor;
-            -webkit-mask: var(--icon) center / contain no-repeat;
-            mask: var(--icon) center / contain no-repeat;
-        }
-        @media (hover: none) {
-            .pointer-circle { display: none; }
-            .ink { -webkit-text-fill-color: currentColor; background-image: none !important; }
-            .clickable-icon.inkable img { visibility: visible; }
-            .ink-icon { display: none; }
-            .project-content { background-image: none !important; }
-        }
-        @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-            .ink { -webkit-text-fill-color: currentColor; background: none; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .clickable-icon { transition: none; }
-            .social-links .clickable-icon:hover { transform: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="./style.css">
     <script type="importmap">
         {
             "imports": {
@@ -294,23 +24,62 @@
 </head>
 <body>
     <a class="skip-link" href="#intro">Skip to content</a>
-    <!-- Below the Memoji and the page text, so the circle sits behind both. -->
-    <div class="pointer-circle" aria-hidden="true"></div>
-    <main class="info-section">
+    <nav class="section-nav" aria-label="Page sections">
+        <a href="#intro" aria-label="Introduction" aria-current="location" title="Introduction"></a>
+        <a href="#about" aria-label="About Me" title="About Me"></a>
+        <a href="#work" aria-label="Selected Work" title="Selected Work"></a>
+    </nav>
+    <main>
         <section class="info-content" id="intro" aria-labelledby="intro-heading" tabindex="-1">
-            <div class="section-inner">
-                <header>
-                    <h1 id="intro-heading">Hello, I'm David</h1>
-                    <p class="subtitle">Computer Science @ NSYSU</p>
-                </header>
-                <p class="intro-description">I'm a senior Computer Science student at National Sun Yat-sen University, interested in building software systems and exploring machine learning.</p>
-                <p>My work spans cross-platform applications, computer vision, and multimodal AI.</p>
-                <nav class="social-links" aria-label="Social profiles">
-                    <a href="https://www.instagram.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMiAxOEMxNS4zMTM3IDE4IDE4IDE1LjMxMzcgMTggMTJDMTggOC42ODYyOSAxNS4zMTM3IDYgMTIgNkM4LjY4NjI5IDYgNiA4LjY4NjI5IDYgMTJDNiAxNS4zMTM3IDguNjg2MjkgMTggMTIgMThaTTEyIDE2QzE0LjIwOTEgMTYgMTYgMTQuMjA5MSAxNiAxMkMxNiA5Ljc5MDg2IDE0LjIwOTEgOCAxMiA4QzkuNzkwODYgOCA4IDkuNzkwODYgOCAxMkM4IDE0LjIwOTEgOS43OTA4NiAxNiAxMiAxNloiIGZpbGw9IiMwRjBGMEYiLz4KPHBhdGggZD0iTTE4IDVDMTcuNDQ3NyA1IDE3IDUuNDQ3NzIgMTcgNkMxNyA2LjU1MjI4IDE3LjQ0NzcgNyAxOCA3QzE4LjU1MjMgNyAxOSA2LjU1MjI4IDE5IDZDMTkgNS40NDc3MiAxOC41NTIzIDUgMTggNVoiIGZpbGw9IiMwRjBGMEYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xLjY1Mzk2IDQuMjc2MDZDMSA1LjU1OTUzIDEgNy4yMzk2OSAxIDEwLjZWMTMuNEMxIDE2Ljc2MDMgMSAxOC40NDA1IDEuNjUzOTYgMTkuNzIzOUMyLjIyOTIgMjAuODUyOSAzLjE0NzA4IDIxLjc3MDggNC4yNzYwNiAyMi4zNDZDNS41NTk1MyAyMyA3LjIzOTY5IDIzIDEwLjYgMjNIMTMuNEMxNi43NjAzIDIzIDE4LjQ0MDUgMjMgMTkuNzIzOSAyMi4zNDZDMjAuODUyOSAyMS43NzA4IDIxLjc3MDggMjAuODUyOSAyMi4zNDYgMTkuNzIzOUMyMyAxOC40NDA1IDIzIDE2Ljc2MDMgMjMgMTMuNFYxMC42QzIzIDcuMjM5NjkgMjMgNS41NTk1MyAyMi4zNDYgNC4yNzYwNkMyMS43NzA4IDMuMTQ3MDggMjAuODUyOSAyLjIyOTIgMTkuNzIzOSAxLjY1Mzk2QzE4LjQ0MDUgMSAxNi43NjAzIDEgMTMuNCAxSDEwLjZDNy4yMzk2OSAxIDUuNTU5NTMgMSA0LjI3NjA2IDEuNjUzOTZDMy4xNDcwOCAyLjIyOTIgMi4yMjkyIDMuMTQ3MDggMS42NTM5NiA0LjI3NjA2Wk0xMy40IDNIMTAuNkM4Ljg4Njg0IDMgNy43MjIyNSAzLjAwMTU2IDYuODIyMDggMy4wNzUxQzUuOTQ1MjQgMy4xNDY3NCA1LjQ5Njg0IDMuMjc2NTkgNS4xODQwNCAzLjQzNTk3QzQuNDMxMzkgMy44MTk0NyAzLjgxOTQ3IDQuNDMxMzkgMy40MzU5NyA1LjE4NDA0QzMuMjc2NTkgNS40OTY4NCAzLjE0Njc0IDUuOTQ1MjQgMy4wNzUxIDYuODIyMDhDMy4wMDE1NiA3LjcyMjI1IDMgOC44ODY4NCAzIDEwLjZWMTMuNEMzIDE1LjExMzIgMy4wMDE1NiAxNi4yNzc3IDMuMDc1MSAxNy4xNzc5QzMuMTQ2NzQgMTguMDU0OCAzLjI3NjU5IDE4LjUwMzIgMy40MzU5NyAxOC44MTZDMy44MTk0NyAxOS41Njg2IDQuNDMxMzkgMjAuMTgwNSA1LjE4NDA0IDIwLjU2NEM1LjQ5Njg0IDIwLjcyMzQgNS45NDUyNCAyMC44NTMzIDYuODIyMDggMjAuOTI0OUM3LjcyMjI1IDIwLjk5ODQgOC44ODY4NCAyMSAxMC42IDIxSDEzLjRDMTUuMTEzMiAyMSAxNi4yNzc3IDIwLjk5ODQgMTcuMTc3OSAyMC45MjQ5QzE4LjA1NDggMjAuODUzMyAxOC41MDMyIDIwLjcyMzQgMTguODE2IDIwLjU2NEMxOS41Njg2IDIwLjE4MDUgMjAuMTgwNSAxOS41Njg2IDIwLjU2NCAxOC44MTZDMjAuNzIzNCAxOC41MDMyIDIwLjg1MzMgMTguMDU0OCAyMC45MjQ5IDE3LjE3NzlDMjAuOTk4NCAxNi4yNzc3IDIxIDE1LjExMzIgMjEgMTMuNFYxMC42QzIxIDguODg2ODQgMjAuOTk4NCA3LjcyMjI1IDIwLjkyNDkgNi44MjIwOEMyMC44NTMzIDUuOTQ1MjQgMjAuNzIzNCA1LjQ5Njg0IDIwLjU2NCA1LjE4NDA0QzIwLjE4MDUgNC40MzEzOSAxOS41Njg2IDMuODE5NDcgMTguODE2IDMuNDM1OTdDMTguNTAzMiAzLjI3NjU5IDE4LjA1NDggMy4xNDY3NCAxNy4xNzc5IDMuMDc1MUMxNi4yNzc3IDMuMDAxNTYgMTUuMTEzMiAzIDEzLjQgM1oiIGZpbGw9IiMwRjBGMEYiLz4KPC9zdmc+" alt="" class="contact-icon" width="28" height="28"></a>
-                    <a href="https://github.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuMDc0NCAyLjk5MzhDNC4xMzI2MyAxLjk2MzcxIDQuMzc4NjkgMS41MTU3NyA1LjA4NDMyIDEuMTU2MDZDNS44NDM1NyAwLjc2ODg5OSA3LjA0MTA2IDAuOTQ5MDcyIDguNDUwMTQgMS42NjI2MUM5LjA1NzA2IDEuOTcwMDkgOS4xMTg4NiAxLjk3NjM1IDEwLjE4MjUgMS44Mzk5OEMxMS41OTYzIDEuNjU4NjUgMTMuNDE2NCAxLjY1OTI5IDE0LjcyMTMgMS44NDE2NEMxNS43MDgxIDEuOTc5NTQgMTUuNzcyOSAxLjk3MjY1IDE2LjM4MTMgMS42NjQ1M0MxOC4zODE0IDAuNjUxNjc5IDE5Ljk2MDUgMC43MTc5NSAyMC41MzIzIDEuODM4N0MyMC44MTc3IDIuMzk4MTIgMjAuODcwNyAzLjg0OTcxIDIwLjY0OTQgNS4wNDY5NUMyMC41MjY3IDUuNzEwNjkgMjAuNTM5NyA1Ljc5MzU2IDIwLjgzNTMgNi4yMjkxMkMyMi45MTUgOS4yOTM4NSAyMS40MTY1IDE0LjI2MTYgMTcuODUyOCAxNi4xMTU1QzE3LjU4MDEgMTYuMjU3NCAxNy4zNTAzIDE2LjM0NTIgMTcuMTYzIDE2LjQxNjdDMTYuNTg3OSAxNi42MzYzIDE2LjQxMzMgMTYuNzAzIDE2LjYyNDcgMTcuNzEzOEMxNi43MjY1IDE4LjIgMTYuODQ5MSAxOS40MDg4IDE2Ljg5NzMgMjAuNDAwMkMxNi45ODQ0IDIyLjE5MjIgMTYuOTgzMSAyMi4yMDQ3IDE2LjY2ODggMjIuNTcwM0MxNi4yNDEgMjMuMDY3NiAxNS42MjQ0IDIzLjA3NiAxNS4yMDY2IDIyLjU5MDJDMTQuOTM0MSAyMi4yNzM0IDE0LjkwNzUgMjIuMTIzOCAxNC45MDc1IDIwLjkwMTVDMTQuOTA3NSAxOS4wOTUyIDE0LjcwOTUgMTcuODk0NiAxNC4yNDE3IDE2Ljg2NThDMTMuNjg1NCAxNS42NDE1IDE0LjA5NzggMTUuMTg1IDE1LjM3IDE0LjkxMTRDMTcuMTM4MyAxNC41MzEgMTguNTE5NCAxMy40Mzk3IDE5LjI4OTIgMTEuODE0NkMyMC4wMjExIDEwLjI2OTggMjAuMTMxNCA4LjEzNTAxIDE4LjgwODIgNi44MzY2OEMxOC40MzE5IDYuMzg5NSAxOC40MDU3IDUuOTg0NDYgMTguNjc0NCA0Ljc2MzA5QzE4Ljc3NDggNC4zMDY2IDE4Ljg1OSAzLjcxNzY4IDE4Ljg2MTUgMy40NTQyNUMxOC44NjUzIDMuMDM4MjMgMTguODI3NCAyLjk3NTQxIDE4LjU3MTkgMi45NzU0MUMxOC40MTAyIDIuOTc1NDEgMTcuNzkyNCAzLjIxMDYyIDE3LjE5OTIgMy40OTgwNUwxNi4yNTI0IDMuOTU2OTVDMTYuMTY2MyAzLjk5ODY2IDE2LjA3IDQuMDE0NyAxNS45NzUgNC4wMDM4QzEzLjU2NzUgMy43Mjc0NiAxMS4yNzk5IDMuNzIzMTkgOC44NjA2MiA0LjAwNDg4QzguNzY1MjYgNC4wMTU5OCA4LjY2ODUzIDMuOTk5OTQgOC41ODIxNSAzLjk1ODAyTDcuNjM1ODUgMy40OTg4MkM3LjA0MjU5IDMuMjEwODcgNi40MjQ4MiAyLjk3NTQxIDYuMjYzMTcgMi45NzU0MUM1Ljg4OTQxIDIuOTc1NDEgNS44ODM3OSAzLjI1MTM1IDYuMjI0NDcgNC44OTA3OEM2LjQzMjU4IDUuODkyMDMgNi41NzI2MiA2LjExNTEzIDUuOTcxMDEgNi45MTU3MkM1LjA2OTI1IDguMTE1NzYgNC44NDQgOS42MDU5MiA1LjMyNzU3IDExLjE3MTZDNS45MzcwNCAxMy4xNDQ2IDcuNDI5NSAxNC40Nzc1IDkuNTI3NzMgMTQuOTIyMkMxMC43OTI2IDE1LjE5MDMgMTEuMTIzMiAxNS41NDAxIDEwLjY0MDIgMTYuOTkwNUMxMC4yNiAxOC4xMzE5IDEwLjAxOTYgMTguNDI2MSA5LjQ2NzA3IDE4LjQyNjFDOC43MjM2NSAxOC40MjYxIDguMjU3OTYgMTcuNzgyMSA4LjUxNDI0IDE3LjEwODJDOC42MjcxMiAxNi44MTEyIDguNTkzNTQgMTYuNzc5NSA3Ljg5NzExIDE2LjUyNTVDNS43NzExNyAxNS43NTA0IDQuMTQ1MTQgMTQuMDEzMSAzLjQwMTcyIDExLjcyMjNDMi44MjcxMSA5Ljk1MTg0IDMuMDc5OTQgNy42NDczOSA0LjAwMTc1IDYuMjU0NTNDNC4zMTU2MSA1Ljc4MDI4IDQuMzIwNDcgNS43NDAwNiA0LjE3NCA0LjgzMjE3QzQuMDkxMTMgNC4zMTgyMiA0LjA0NjMxIDMuNDkxMDMgNC4wNzQ0IDIuOTkzOFoiIGZpbGw9IiMwRjBGMEYiLz4KPHBhdGggZD0iTTMuMzMyMDMgMTUuOTQ1NEMzLjAyNTY4IDE1LjQ4NTkgMi40MDQ4MSAxNS4zNjE3IDEuOTQ1MjggMTUuNjY4MUMxLjQ4NTc2IDE1Ljk3NDQgMS4zNjE1OCAxNi41OTUzIDEuNjY3OTMgMTcuMDU0OEMxLjg5NDEgMTcuMzk0MSAyLjE2NDY3IDE3LjY3MjggMi4zOTQ0NCAxNy45MDI1QzIuNDM2OCAxNy45NDQ5IDIuNDc3OTYgMTcuOTg1OCAyLjUxODE1IDE4LjAyNTdDMi43MTA2MiAxOC4yMTY5IDIuODgwNTYgMTguMzg1NyAzLjA1MTI0IDE4LjU4NjFDMy40Mjg3NSAxOS4wMjkyIDMuODA1MzYgMTkuNjI2IDQuMDE5NCAyMC42OTYyQzQuMTE0NzQgMjEuMTcyOSA0LjQ1NzM5IDIxLjQyOTcgNC42NDcyNSAyMS41NDE5QzQuODUzMTUgMjEuNjYzNSA1LjA3ODEyIDIxLjczNTIgNS4yNjMyNSAyMS43ODE5QzUuNjQxOTYgMjEuODc3NCA2LjEwMTY5IDIxLjkyNyA2LjUzNzk5IDIxLjk1NTlDNy4wMTY5NSAyMS45ODc3IDcuNTM1OTIgMjEuOTk4IDcuOTk5OTkgMjIuMDAwOEM4LjAwMDMzIDIyLjU1MjcgOC40NDc5MSAyMy4wMDAxIDguOTk5OTggMjMuMDAwMUM5LjU1MjI3IDIzLjAwMDEgOS45OTk5OCAyMi41NTI0IDkuOTk5OTggMjIuMDAwMVYyMS4wMDAxQzkuOTk5OTggMjAuNDQ3OCA5LjU1MjI3IDIwLjAwMDEgOC45OTk5OCAyMC4wMDAxQzguOTA1NzEgMjAuMDAwMSA4LjgwMzcyIDIwLjAwMDQgOC42OTU2OSAyMC4wMDA4QzguMTA4ODMgMjAuMDAyNiA3LjM0Mzg4IDIwLjAwNDkgNi42NzAxOCAxOS45NjAzQzYuMzQ1MzEgMTkuOTM4OCA2LjA3ODI1IDE5LjkwODMgNS44ODI0MSAxOS44NzFDNS41ODA4MyAxOC42ODcxIDUuMDkzNjIgMTcuODk5NCA0LjU3MzczIDE3LjI4OTFDNC4zNDM5MSAxNy4wMTk0IDQuMTA1OTMgMTYuNzgzNCAzLjkxMjM2IDE2LjU5MTRDMy44NzYxMiAxNi41NTU1IDMuODQxNDQgMTYuNTIxMSAzLjgwODY1IDE2LjQ4ODNDMy41ODUzIDE2LjI2NSAzLjQzOTIgMTYuMTA2MiAzLjMzMjAzIDE1Ljk0NTRaIiBmaWxsPSIjMEYwRjBGIi8+Cjwvc3ZnPg==" alt="" class="contact-icon" width="28" height="28"></a>
-                    <a href="https://www.linkedin.com/in/david-chen-062200350/" class="clickable-icon" aria-label="David Chen on LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTYuNSA4QzcuMzI4NDMgOCA4IDcuMzI4NDMgOCA2LjVDOCA1LjY3MTU3IDcuMzI4NDMgNSA2LjUgNUM1LjY3MTU3IDUgNSA1LjY3MTU3IDUgNi41QzUgNy4zMjg0MyA1LjY3MTU3IDggNi41IDhaIiBmaWxsPSIjMEYwRjBGIi8+CjxwYXRoIGQ9Ik01IDEwQzUgOS40NDc3MiA1LjQ0NzcyIDkgNiA5SDdDNy41NTIyOCA5IDggOS40NDc3MSA4IDEwVjE4QzggMTguNTUyMyA3LjU1MjI4IDE5IDcgMTlINkM1LjQ0NzcyIDE5IDUgMTguNTUyMyA1IDE4VjEwWiIgZmlsbD0iIzBGMEYwRiIvPgo8cGF0aCBkPSJNMTEgMTlIMTJDMTIuNTUyMyAxOSAxMyAxOC41NTIzIDEzIDE4VjEzLjVDMTMgMTIgMTYgMTEgMTYgMTNWMTguMDAwNEMxNiAxOC41NTI3IDE2LjQ0NzcgMTkgMTcgMTlIMThDMTguNTUyMyAxOSAxOSAxOC41NTIzIDE5IDE4VjEyQzE5IDEwIDE3LjUgOSAxNS41IDlDMTMuNSA5IDEzIDEwLjUgMTMgMTAuNVYxMEMxMyA5LjQ0NzcxIDEyLjU1MjMgOSAxMiA5SDExQzEwLjQ0NzcgOSAxMCA5LjQ0NzcyIDEwIDEwVjE4QzEwIDE4LjU1MjMgMTAuNDQ3NyAxOSAxMSAxOVoiIGZpbGw9IiMwRjBGMEYiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMCAxQzIxLjY1NjkgMSAyMyAyLjM0MzE1IDIzIDRWMjBDMjMgMjEuNjU2OSAyMS42NTY5IDIzIDIwIDIzSDRDMi4zNDMxNSAyMyAxIDIxLjY1NjkgMSAyMFY0QzEgMi4zNDMxNSAyLjM0MzE1IDEgNCAxSDIwWk0yMCAzQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwWiIgZmlsbD0iIzBGMEYwRiIvPgo8L3N2Zz4=" alt="" class="contact-icon" width="28" height="28"></a>
-                </nav>
-                <a class="scroll" href="#about">↓ A little more about me</a>
+            <div class="avatar-section" aria-hidden="true">
+                <div class="avatar-content active" id="avatar-1">
+                    <svg class="orbit" viewBox="0 0 600 600" fill="none">
+                        <defs>
+                            <radialGradient id="blue" cx=".32" cy=".24" r=".77">
+                                <stop stop-color="#ecffff"/><stop offset=".22" stop-color="#85d7ff"/>
+                                <stop offset=".72" stop-color="#347af6"/><stop offset=".91" stop-color="#2654cf"/><stop offset="1" stop-color="#83caff"/>
+                            </radialGradient>
+                            <path id="spark" d="M0 -25 Q3 -3 21 0 Q3 3 0 25 Q-3 3 -21 0 Q-3 -3 0 -25" fill="white"/>
+                        </defs>
+                        <g transform="rotate(-23 300 307)">
+                            <ellipse cx="300" cy="307" rx="289" ry="105" stroke="white" stroke-width="2" opacity=".86"/>
+                            <circle cx="34" cy="349" r="19" fill="url(#blue)"/>
+                            <circle cx="545" cy="251" r="10" fill="url(#blue)"/>
+                        </g>
+                        <use href="#spark" x="488" y="121"/>
+                        <use href="#spark" transform="translate(517 149) scale(.48)"/>
+                        <use href="#spark" transform="translate(116 301) scale(.68)"/>
+                        <use href="#spark" transform="translate(477 412) scale(.84)"/>
+                        <path d="M158 152 l-34 -30 M181 131 l-11 -40 M140 180 l-37 -8" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
+                    </svg>
+                    <picture>
+                        <img
+                            src="./src/memoji-front-448.webp"
+                            srcset="./src/memoji-front-448.webp 448w, ./src/memoji-front-768.webp 768w"
+                            sizes="(max-width: 760px) 240px, min(32vw, 460px)"
+                            fetchpriority="high"
+                            alt=""
+                            width="448"
+                            height="448"
+                        />
+                    </picture>
+                    <canvas class="memoji-canvas" hidden></canvas>
+                </div>
+            </div>
+            <div class="bio">
+                <h1 id="intro-heading"><small>Hi, I’m</small>David Chen<span>.</span></h1>
+                <p>I'm a senior studying computer science at <strong>National Sun Yat‑sen University</strong>. I build cross-platform apps and explore computer vision and multimodal AI.</p>
+                <div class="actions">
+                    <a class="cta" href="#work">View work <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+                    <nav class="social-links" aria-label="Social profiles">
+                        <a href="https://github.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="./src/github.svg" alt="" width="25" height="25"></a>
+                        <a href="https://www.linkedin.com/in/david-chen-062200350/" class="clickable-icon" aria-label="David Chen on LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="./src/linkedin.svg" alt="" width="25" height="25"></a>
+                        <a href="https://www.instagram.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><img src="./src/insta.svg" alt="" width="25" height="25"></a>
+                    </nav>
+                </div>
+            </div>
+            <div class="baseline">
+                <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Taiwan <time></time></div>
             </div>
         </section>
         <section class="info-content" id="about" aria-labelledby="about-heading">
@@ -318,12 +87,12 @@
                 <h2 class="section-heading" id="about-heading">About Me</h2>
                 <div class="about-block">
                     <h3 class="eyebrow">Education</h3>
-                    <p><strong>National Sun Yat-sen University</strong><br>B.S. in Computer Science and Engineering</p>
+                    <p><strong>National Sun Yat‑sen University</strong><br>B.S. in Computer Science and Engineering</p>
                 </div>
                 <div class="about-block">
                     <h3 class="eyebrow">Experience</h3>
                     <article class="experience">
-                        <h4>Kapito - R&amp;D Intern</h4>
+                        <h4>Kapito — R&amp;D Intern</h4>
                         <p>Developing software for industrial imaging and defect-inspection systems, including camera integration, image processing workflows, and application interfaces.</p>
                     </article>
                     <article class="experience">
@@ -344,7 +113,7 @@
                         <div><dt>Systems &amp; Tools</dt><dd>Linux · Git · GitHub Actions · Docker</dd></div>
                     </dl>
                 </div>
-                <a class="scroll" href="#work">↓ Selected work</a>
+                <a class="scroll" href="#work">Selected work ↓</a>
             </div>
         </section>
         <section class="info-content" id="work" aria-labelledby="work-heading">
@@ -389,96 +158,39 @@
             </div>
         </section>
     </main>
-    <div class="avatar-section" aria-hidden="true">
-        <div class="avatar-content active" id="avatar-1">
-            <picture>
-                <img
-                    src="./src/memoji-front-448.webp"
-                    srcset="./src/memoji-front-448.webp 448w, ./src/memoji-front-768.webp 768w"
-                    sizes="(max-width: 768px) 138px, (max-width: 1050px) and (orientation: portrait) 138px, (max-width: 1050px) min(22.2vw, 370px, 42vh), min(25.9vw, 370px, 42vh)"
-                    fetchpriority="high"
-                    alt=""
-                    width="448"
-                    height="448"
-                />
-            </picture>
-            <canvas class="memoji-canvas" hidden></canvas>
-        </div>
-    </div>
     <div class="laptop-viewport" aria-hidden="true">
         <canvas class="laptop-model" hidden></canvas>
     </div>
-    <nav class="section-nav" aria-label="Page sections">
-        <a href="#intro" aria-label="Introduction" aria-current="location" title="Introduction"></a>
-        <a href="#about" aria-label="About Me" title="About Me"></a>
-        <a href="#work" aria-label="Selected Work" title="Selected Work"></a>
-    </nav>
     <script type="module">
+        const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit' });
+        function tick() {
+            document.querySelector('time').textContent = clock.format(new Date());
+            setTimeout(tick, 60000 - Date.now() % 60000);
+        }
+        tick();
+
         const sections = [...document.querySelectorAll('.info-content')];
-        const sectionLinks = [...document.querySelectorAll('.section-nav a')];
-        const staticPortrait = matchMedia('(hover: none) and (pointer: coarse)');
-        const stacked = matchMedia('(max-width: 768px), (max-width: 1050px) and (orientation: portrait)');
-        const stage = document.querySelector('.avatar-section');
-        let offsets = [];
-        let center = 0;
-        let current = 0;
-        let navigationPending = false;
-
+        const links = document.querySelectorAll('.section-nav a');
         function updateNavigation() {
-            navigationPending = false;
-            const scrollCenter = window.scrollY + center;
-            const next = offsets.reduce((active, offset, index) => offset <= scrollCenter ? index : active, 0);
-            if (next === current) return;
-            sectionLinks[current].removeAttribute('aria-current');
-            sectionLinks[next].setAttribute('aria-current', 'location');
-            current = next;
+            const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 2);
+            links.forEach((link, i) => {
+                if (i === active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
         }
+        window.addEventListener('scroll', updateNavigation, { passive: true });
+        window.addEventListener('resize', updateNavigation);
+        updateNavigation();
 
-        function scheduleNavigation() {
-            if (navigationPending) return;
-            navigationPending = true;
-            requestAnimationFrame(updateNavigation);
+        const staticPortrait = matchMedia('(max-width: 760px), (hover: none), (prefers-reduced-motion: reduce)');
+        async function loadScene() {
+            if (staticPortrait.matches) return;
+            staticPortrait.removeEventListener('change', loadScene);
+            const { enhanceScene } = await import('./scene.js');
+            enhanceScene(staticPortrait);
         }
-
-        function measureNavigation() {
-            const scrollTop = window.scrollY;
-            const header = stacked.matches && !staticPortrait.matches ? stage.clientHeight : 0;
-            center = (window.innerHeight + header) / 2;
-            offsets = sections.map((section) => section.getBoundingClientRect().top + scrollTop);
-            scheduleNavigation();
-        }
-
-        const navigationLayout = new ResizeObserver(measureNavigation);
-        for (const section of sections) navigationLayout.observe(section);
-        window.addEventListener('resize', measureNavigation);
-        window.addEventListener('scroll', scheduleNavigation, { passive: true });
-        window.addEventListener('pageshow', measureNavigation);
-        measureNavigation();
-
-        // Let the first static frame paint, then start loading both models
-        // while the visitor is still on the introduction.
-        let sceneRequested = false;
-        const loadScene = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (staticPortrait.matches || sceneRequested) return;
-            sceneRequested = true;
-            const model = document.createElement('link');
-            model.rel = 'preload';
-            model.as = 'fetch';
-            model.href = './src/macbook-pro-14-in-silver-variant.usdz';
-            model.crossOrigin = 'anonymous';
-            model.fetchPriority = 'low';
-            document.head.append(model);
-
-            import('./scene.js')
-                .then(({ enhanceScene }) => enhanceScene(staticPortrait))
-                .catch((error) => console.warn('Unable to load the 3D scene:', error));
-        }));
-        if (document.readyState === 'complete') loadScene();
-        else window.addEventListener('load', loadScene, { once: true });
-        staticPortrait.addEventListener('change', () => {
-            measureNavigation();
-            loadScene();
-        });
+        staticPortrait.addEventListener('change', loadScene);
+        loadScene();
     </script>
 </body>
 </html>
