@@ -31,55 +31,50 @@
     </nav>
     <main>
         <section class="info-content" id="intro" aria-labelledby="intro-heading" tabindex="-1">
-            <div class="avatar-section" aria-hidden="true">
-                <div class="avatar-content active" id="avatar-1">
-                    <svg class="orbit" viewBox="0 0 600 600" fill="none">
-                        <defs>
-                            <radialGradient id="blue" cx=".32" cy=".24" r=".77">
-                                <stop stop-color="#ecffff"/><stop offset=".22" stop-color="#85d7ff"/>
-                                <stop offset=".72" stop-color="#347af6"/><stop offset=".91" stop-color="#2654cf"/><stop offset="1" stop-color="#83caff"/>
-                            </radialGradient>
-                            <path id="spark" d="M0 -25 Q3 -3 21 0 Q3 3 0 25 Q-3 3 -21 0 Q-3 -3 0 -25" fill="white"/>
-                        </defs>
-                        <g transform="rotate(-23 300 307)">
-                            <ellipse cx="300" cy="307" rx="289" ry="105" stroke="white" stroke-width="2" opacity=".86"/>
-                            <circle cx="34" cy="349" r="19" fill="url(#blue)"/>
-                            <circle cx="545" cy="251" r="10" fill="url(#blue)"/>
-                        </g>
-                        <use href="#spark" x="488" y="121"/>
-                        <use href="#spark" transform="translate(517 149) scale(.48)"/>
-                        <use href="#spark" transform="translate(116 301) scale(.68)"/>
-                        <use href="#spark" transform="translate(477 412) scale(.84)"/>
-                        <path d="M158 152 l-34 -30 M181 131 l-11 -40 M140 180 l-37 -8" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
+            <div class="poster">
+                <h1 id="intro-heading" aria-label="David Chen">
+                    <svg class="first" viewBox="0 0 800 412" preserveAspectRatio="none" aria-hidden="true" fill-rule="evenodd">
+                        <g transform="scale(.94 1)"><path id="letter-d" d="M0 2H80C144 2 181 39 181 101S144 200 80 200H0ZM63 53V149H78C106 149 117 133 117 101S106 53 78 53Z"/></g>
+                        <path d="M158 200 229 2H298L369 200H306L297 168H229L220 200ZM243 121H283L263 51Z"/>
+                        <path d="M312 2H380L417 137 454 2H521L454 200H379Z"/>
+                        <path d="M535 2H598V200H535Z"/>
+                        <use href="#letter-d" x="619"/>
                     </svg>
-                    <picture>
-                        <img
-                            src="./src/memoji-front-448.webp"
-                            srcset="./src/memoji-front-448.webp 448w, ./src/memoji-front-768.webp 768w"
-                            sizes="(max-width: 760px) 240px, min(32vw, 460px)"
-                            fetchpriority="high"
-                            alt=""
-                            width="448"
-                            height="448"
-                        />
-                    </picture>
-                    <canvas class="memoji-canvas" hidden></canvas>
+                    <svg class="last" viewBox="0 0 800 412" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M203 293H137Q132 261 103 261C73 261 60 281 60 310S73 359 103 359Q132 359 137 327H203C196 382 159 412 102 412C35 412 -8 371 -8 310S35 208 102 208C159 208 196 238 203 293Z"/>
+                        <path d="M215 211H278V282H338V211H401V409H338V335H278V409H215Z"/>
+                        <path d="M419 211H582V260H481V285H573V332H481V360H584V409H419Z"/>
+                        <path d="M599 409V211H666L739 316V211H800V409H735L660 302V409Z"/>
+                    </svg>
+                </h1>
+                <div class="avatar-section" aria-hidden="true">
+                    <div class="avatar-content" id="avatar-1">
+                        <picture>
+                            <img
+                                src="./src/memoji-front-448.webp"
+                                srcset="./src/memoji-front-448.webp 448w, ./src/memoji-front-768.webp 768w"
+                                sizes="(max-width: 760px) 40vw, min(26vw, 480px)"
+                                fetchpriority="high"
+                                alt=""
+                                width="448"
+                                height="448"
+                            />
+                        </picture>
+                        <canvas class="memoji-canvas" hidden></canvas>
+                    </div>
                 </div>
             </div>
-            <div class="bio">
-                <h1 id="intro-heading"><small>Hi, I’m</small>David Chen<span>.</span></h1>
-                <p>I'm a senior studying computer science at <strong>National Sun Yat‑sen University</strong>. I build cross-platform apps and explore computer vision and multimodal AI.</p>
-                <div class="actions">
-                    <a class="cta" href="#work">View work <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-                    <nav class="social-links" aria-label="Social profiles">
-                        <a href="https://github.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="./src/github.svg" alt="" width="25" height="25"></a>
-                        <a href="https://www.linkedin.com/in/david-chen-062200350/" class="clickable-icon" aria-label="David Chen on LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="./src/linkedin.svg" alt="" width="25" height="25"></a>
-                        <a href="https://www.instagram.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><img src="./src/insta.svg" alt="" width="25" height="25"></a>
-                    </nav>
-                </div>
+            <div class="summary">
+                <p class="bio">I’m a computer science senior at <strong>NSYSU</strong> building cross‑platform apps and exploring computer vision and multimodal AI.</p>
+                <a class="cta" href="#work">View work <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
             </div>
             <div class="baseline">
                 <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Taiwan <time></time></div>
+                <nav class="social-links" aria-label="Social profiles">
+                    <a href="https://github.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><img src="./src/github.svg" alt="" width="25" height="25"></a>
+                    <a href="https://www.linkedin.com/in/david-chen-062200350/" class="clickable-icon" aria-label="David Chen on LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="./src/linkedin.svg" alt="" width="25" height="25"></a>
+                    <a href="https://www.instagram.com/abcd1234davidchen" class="clickable-icon" aria-label="David Chen on Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><img src="./src/insta.svg" alt="" width="25" height="25"></a>
+                </nav>
             </div>
         </section>
         <section class="info-content" id="about" aria-labelledby="about-heading">
@@ -171,7 +166,21 @@
 
         const sections = [...document.querySelectorAll('.info-content')];
         const links = document.querySelectorAll('.section-nav a');
+        const poster = document.querySelector('.poster');
+        function sizeHeadings() {
+            const ratio = innerWidth / innerHeight;
+            const width = 1 + Math.min(.16, Math.max(0, ratio - 1) * .2);
+            const height = ratio >= 1
+                ? 1 - Math.min(.08, (ratio - 1) * .1)
+                : 1 + Math.min(.48, (1 / ratio - 1) * .62);
+            document.documentElement.style.setProperty('--rest-scale', `${width} ${height}`);
+        }
+        sizeHeadings();
+        window.addEventListener('resize', sizeHeadings);
+
         function updateNavigation() {
+            const progress = Math.min(1, Math.max(0, scrollY / innerHeight));
+            poster.style.setProperty('--split', progress * 45 + 'vw');
             const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 2);
             links.forEach((link, i) => {
                 if (i === active) link.setAttribute('aria-current', 'location');
@@ -182,7 +191,7 @@
         window.addEventListener('resize', updateNavigation);
         updateNavigation();
 
-        const staticPortrait = matchMedia('(max-width: 760px), (hover: none), (prefers-reduced-motion: reduce)');
+        const staticPortrait = matchMedia('(max-width: 760px), (hover: none) and (max-height: 599px), (prefers-reduced-motion: reduce)');
         async function loadScene() {
             if (staticPortrait.matches) return;
             staticPortrait.removeEventListener('change', loadScene);

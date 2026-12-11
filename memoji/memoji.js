@@ -5,6 +5,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const faces = {
   neutral: {},
+  softSmile: { mouthSmile_L: .35, mouthSmile_R: .35, cheekSquint_L: .09, cheekSquint_R: .09 },
   smile: { mouthSmile_L: .68, mouthSmile_R: .68, cheekSquint_L: .28, cheekSquint_R: .28, jawOpen: .08 },
   surprise: { jawOpen: .79, mouthFunnel: .30, browInnerUp: .83, browOuterUp_L: .65, browOuterUp_R: .65, eyeWide_L: .69, eyeWide_R: .69 },
   pout: { mouthPucker: .82, mouthFrown_L: .32, mouthFrown_R: .32, browInnerUp: .42 },
@@ -222,9 +223,9 @@ export async function loadMemoji(canvas) {
   const eyeGaze = new THREE.Vector2();
   const eyeAngles = new THREE.Euler(0, 0, 0, 'YXZ');
   const eyeTransform = new THREE.Matrix4();
-  const current = {};
+  const selected = 'softSmile';
+  const current = { ...faces[selected] };
   const faceKeys = new Set(Object.values(faces).flatMap(Object.keys));
-  let selected = 'neutral';
   let blinkAt = -Infinity;
   let nextBlink = performance.now() + 4200;
   let previous = performance.now();
