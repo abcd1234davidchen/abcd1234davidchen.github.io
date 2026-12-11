@@ -4,9 +4,15 @@
     --ink: light-dark(#081b44, #e1f8ff);
     --copy: light-dark(#132a51, #cadcef);
     --line: color-mix(in srgb, var(--ink) 16%, transparent);
+    --sky:
+        radial-gradient(ellipse 54% 66% at 20% 26%, light-dark(#48cae47a, #011641), transparent),
+        radial-gradient(ellipse 46% 54% at 68% 46%, light-dark(#70e1fc85, #03557a88), transparent),
+        radial-gradient(ellipse 53% 64% at 86% 69%, light-dark(#99bcfff0, #396fa588), transparent),
+        radial-gradient(ellipse 46% 48% at 53% 92%, light-dark(#cfcfff99, #29225c77), transparent);
     --paper: light-dark(#f5f9fc, #080e19);
     --edge: max(7vw, (100vw - 1320px) / 2);
     --intro-height: 100svh;
+    --locked-vh: calc(var(--intro-height) / 100);
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --intro-top: var(--safe-top);
@@ -25,42 +31,19 @@ body {
     overflow-x: clip;
     margin: 0;
     color: var(--ink);
-    background: var(--paper);
+    background-color: var(--paper);
     font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
-body::before, main::before, main::after {
+
+body::before {
     content: "";
     position: fixed;
-    inset-inline: 0;
-    pointer-events: none;
-    background-color: var(--paper);
-    background-image:
-        radial-gradient(ellipse 54% 66% at 20% 26%, light-dark(#48cae47a, #011641), transparent),
-        radial-gradient(ellipse 46% 54% at 68% 46%, light-dark(#70e1fc85, #03557a88), transparent),
-        radial-gradient(ellipse 53% 64% at 86% 69%, light-dark(#99bcfff0, #396fa588), transparent),
-        radial-gradient(ellipse 46% 48% at 53% 92%, light-dark(#cfcfff99, #29225c77), transparent);
-    background-size: 100% 100lvh;
-    background-repeat: no-repeat;
-}
-body::before {
-    top: 0;
+    inset: 0 0 auto;
     height: 100lvh;
     z-index: -1;
-}
-/* Paint the same slice of the gradient over content crossing the safe areas. */
-main::before, main::after { z-index: 3; }
-main::before {
-    top: 0;
-    height: min(calc(var(--safe-top) * 2), calc(var(--safe-top) + 12px));
-    mask-image: linear-gradient(black var(--safe-top), transparent);
-}
-main::after {
-    bottom: 0;
-    --band: min(calc(var(--safe-bottom) * 2), calc(var(--safe-bottom) + 12px));
-    height: var(--band);
-    background-position: 0 calc(var(--band) - 100dvh);
-    mask-image: linear-gradient(to top, black var(--safe-bottom), transparent);
+    background-image: var(--sky);
+    pointer-events: none;
 }
 body::after {
     content: "";
@@ -71,6 +54,24 @@ body::after {
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.85' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
     opacity: .12;
     pointer-events: none;
+}
+/* Safari clips fixed layers at the toolbars. Let the page itself paint
+   behind them, with each gradient meeting the canvas color at both ends. */
+@supports (-webkit-touch-callout: none) {
+    html { background-color: var(--paper); }
+    body {
+        position: relative;
+        background-image: linear-gradient(var(--paper), transparent 16%, transparent 82%, var(--paper)), var(--sky);
+        background-size: 100% 100lvh;
+        background-repeat: no-repeat round;
+    }
+    body::before { content: none; }
+    body::after {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        mask-image: linear-gradient(transparent, black 64px, black calc(100% - 64px), transparent);
+    }
 }
 a { text-decoration: none; color: inherit; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
@@ -122,22 +123,22 @@ h1,h2,h3,h4,p,dl,dd { margin: 0; }
 }
 
 main { margin-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right)); }
-#work { padding-bottom: calc(12svh + var(--intro-bottom)); }
-.info-content { min-height: 100svh; display: flex; align-items: center; padding-block: 12vh; }
+#work { padding-bottom: calc(var(--locked-vh) * 12 + var(--intro-bottom)); }
+.info-content { min-height: var(--intro-height); display: flex; align-items: center; padding-block: calc(var(--locked-vh) * 12); }
 #intro {
-    --poster-width: min(64vw, 112svh, 1260px);
+    --poster-width: min(64vw, calc(var(--locked-vh) * 112), 1260px);
     position: relative;
     outline: none;
     flex-direction: column;
     justify-content: center;
-    gap: 5svh;
-    padding-block: 9svh max(12svh, 70px);
+    gap: calc(var(--locked-vh) * 5);
+    padding-block: calc(var(--locked-vh) * 9) max(calc(var(--locked-vh) * 12), 70px);
 }
 .poster { width: var(--poster-width); position: relative; }
 @media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference),
        (min-width: 761px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
     /* The 800 × 412 wordmark grows by up to 12% of its height on each side. */
-    #intro { gap: max(5svh, calc(var(--poster-width) * 412 / 800 * .12 + 14px)); }
+    #intro { gap: max(calc(var(--locked-vh) * 5), calc(var(--poster-width) * 412 / 800 * .12 + 14px)); }
 }
 /* Pointer movement temporarily overrides this resting scale. */
 h1, .section-heading { scale: var(--rest-scale, 1); }
@@ -162,7 +163,7 @@ h1 svg { display: block; width: 100%; fill: currentColor; overflow: visible; }
         }
     }
 }
-.summary { width: min(64vw, max(620px, 112svh), 1260px); gap: clamp(24px, 4vw, 72px); justify-content: space-between; }
+.summary { width: min(64vw, max(620px, calc(var(--locked-vh) * 112)), 1260px); gap: clamp(24px, 4vw, 72px); justify-content: space-between; }
 .cta {
     flex: none;
     gap: 14px;
@@ -185,7 +186,7 @@ h1 svg { display: block; width: 100%; fill: currentColor; overflow: visible; }
 
 .clickable-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: transform .22s; }
 .clickable-icon:hover { transform: translateY(-4px); background: #ffffff45; }
-.baseline { position: absolute; gap: 24px; bottom: calc(5vh - 11px); left: 0; color: var(--copy); font-size: .9rem; font-weight: 500; }
+.baseline { position: absolute; gap: 24px; bottom: calc(var(--locked-vh) * 5 - 11px); left: 0; color: var(--copy); font-size: .9rem; font-weight: 500; }
 .baseline > div { gap: 10px; }
 .social-links { gap: 4px; }
 .baseline svg { width: 20px; stroke-width: 1.5; }
@@ -202,7 +203,7 @@ time::before { content: "·"; margin-right: 10px; }
     pointer-events: none;
 }
 .avatar-content {
-    width: min(24vw, 43vh, 460px);
+    width: min(24vw, calc(var(--locked-vh) * 43), 460px);
     position: relative;
     margin: auto;
     translate: var(--shift, 0px) 0;
@@ -216,8 +217,8 @@ picture, picture img { display: block; position: relative; width: 100%; height: 
 .laptop-model { position: absolute; top: 0; left: 0; aspect-ratio: 5 / 4; }
 @media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference),
        (min-width: 761px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-    .has-macbook .avatar-section { position: fixed; left: calc(50% + min(36.8vw, 64.4svh, 724.5px)); top: 0; translate: -50% 0; display: grid; justify-items: center; height: 100vh; }
-    .has-macbook .avatar-content { position: absolute; top: 0; transform: translateY(var(--memoji-offset, calc(50vh - 50%))); }
+    .has-macbook .avatar-section { position: fixed; left: calc(50% + min(36.8vw, calc(var(--locked-vh) * 64.4), 724.5px)); top: 0; translate: -50% 0; display: grid; justify-items: center; height: var(--intro-height); }
+    .has-macbook .avatar-content { position: absolute; top: 0; transform: translateY(var(--memoji-offset, calc(var(--locked-vh) * 50 - 50%))); }
 
 }
 .section-inner { width: 52%; max-width: 680px; }
@@ -259,8 +260,8 @@ dt, .scroll { font-weight: 600; }
     :root { --edge: 6vw; }
     .info-content { padding-block: 92px 36px; min-height: auto; }
     #work { padding-bottom: calc(36px + var(--intro-bottom)); }
-    #intro { min-height: var(--intro-height); padding-block: 10svh max(13svh, 76px); gap: 6svh; }
-    .poster { width: min(82vw, 78svh); }
+    #intro { min-height: var(--intro-height); padding-block: calc(var(--locked-vh) * 10) max(calc(var(--locked-vh) * 13), 76px); gap: calc(var(--locked-vh) * 6); }
+    .poster { width: min(82vw, calc(var(--locked-vh) * 78)); }
     @media (orientation: portrait) {
         #intro {
             display: grid;

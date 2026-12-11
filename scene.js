@@ -1,4 +1,4 @@
-export function enhanceScene(staticPortrait) {
+export function enhanceScene(staticPortrait, getLayoutHeight) {
     const introAvatar = document.querySelector('#avatar-1');
     const headings = document.querySelectorAll('#intro-heading, .section-heading');
     const sections = [...document.querySelectorAll('.info-content')];
@@ -20,7 +20,7 @@ export function enhanceScene(staticPortrait) {
     };
 
     function measureLayout() {
-        const height = window.innerHeight;
+        const height = getLayoutHeight();
         const rail = stage.getBoundingClientRect();
         const poster = stage.parentElement.getBoundingClientRect();
         const startY = poster.top + window.scrollY + poster.height / 2;
@@ -74,7 +74,7 @@ export function enhanceScene(staticPortrait) {
 
     function updatePointer(approach) {
         const stretch = clamp(pointer.x / innerWidth) * .18;
-        const lift = (1 - 2 * clamp(pointer.y / innerHeight)) * .24;
+        const lift = (1 - 2 * clamp(pointer.y / layout.height)) * .24;
         for (const heading of headings) {
             // Only the name returns to its resting shape during the split.
             const strength = heading.id === 'intro-heading' ? 1 - ease(approach) : 1;
@@ -87,7 +87,7 @@ export function enhanceScene(staticPortrait) {
             const box = introAvatar.getBoundingClientRect();
             // Give a finger room to travel across the tablet before the gaze saturates.
             const rangeX = pointer.touch ? innerWidth * .75 : box.width * .39;
-            const rangeY = pointer.touch ? innerHeight * .55 : box.height * .47;
+            const rangeY = pointer.touch ? layout.height * .55 : box.height * .47;
             const x = pointer.present ? (pointer.x - (box.left + box.width / 2)) / rangeX : 0;
             const y = pointer.present ? (pointer.y - (box.top + box.height / 2)) / rangeY : 0;
             memoji.setTarget(x, y);
@@ -131,7 +131,6 @@ export function enhanceScene(staticPortrait) {
     window.addEventListener('touchcancel', leave, { passive: true });
     window.addEventListener('blur', leave);
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', measureLayout);
     staticPortrait.addEventListener('change', measureLayout);
     const resize = new ResizeObserver(measureLayout);
     for (const element of [...sections, stage, introAvatar]) resize.observe(element);

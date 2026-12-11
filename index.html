@@ -174,14 +174,14 @@
         let current = 0;
         let previousProgress;
 
-        const touchViewport = matchMedia('(pointer: coarse)');
+        const touchViewport = matchMedia('(any-pointer: coarse)');
         let layoutWidth, layoutHeight;
 
         function sizeViewport() {
             // Safari fires height-only resizes while its toolbars slide.
             // Keep the original geometry until rotation or a width change.
             const root = document.documentElement;
-            const touch = touchViewport.matches;
+            const touch = touchViewport.matches || CSS.supports('-webkit-touch-callout: none');
             if (touch && layoutWidth === innerWidth) return false;
             layoutWidth = innerWidth;
             layoutHeight = innerHeight;
@@ -195,6 +195,7 @@
                 ? 1 - Math.min(.08, (ratio - 1) * .1)
                 : 1 + Math.min(.48, (1 / ratio - 1) * .62);
             document.documentElement.style.setProperty('--rest-scale', `${width} ${height}`);
+            return true;
         }
         sizeViewport();
 
@@ -236,7 +237,7 @@
             if (staticPortrait.matches) return;
             staticPortrait.removeEventListener('change', loadScene);
             const { enhanceScene } = await import('./scene.js');
-            enhanceScene(staticPortrait);
+            enhanceScene(staticPortrait, () => layoutHeight);
         }
         staticPortrait.addEventListener('change', loadScene);
         loadScene();
