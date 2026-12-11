@@ -6,7 +6,11 @@
     --line: color-mix(in srgb, var(--ink) 16%, transparent);
     --paper: light-dark(#f5f9fc, #080e19);
     --edge: max(7vw, (100vw - 1320px) / 2);
-    --rail: min(40vw, 600px);
+    --intro-height: 100svh;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --intro-top: var(--safe-top);
+    --intro-bottom: var(--safe-bottom);
     scroll-behavior: smooth;
     scrollbar-width: none;
     overflow-x: clip;
@@ -25,21 +29,45 @@ body {
     font: 400 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
-body::before {
+body::before, main::before, main::after {
     content: "";
     position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
+    inset-inline: 0;
+    pointer-events: none;
+    background-color: var(--paper);
+    background-image:
         radial-gradient(ellipse 54% 66% at 20% 26%, light-dark(#48cae47a, #011641), transparent),
         radial-gradient(ellipse 46% 54% at 68% 46%, light-dark(#70e1fc85, #03557a88), transparent),
         radial-gradient(ellipse 53% 64% at 86% 69%, light-dark(#99bcfff0, #396fa588), transparent),
         radial-gradient(ellipse 46% 48% at 53% 92%, light-dark(#cfcfff99, #29225c77), transparent);
+    background-size: 100% 100lvh;
+    background-repeat: no-repeat;
+}
+body::before {
+    top: 0;
+    height: 100lvh;
+    z-index: -1;
+}
+/* Paint the same slice of the gradient over content crossing the safe areas. */
+main::before, main::after { z-index: 3; }
+main::before {
+    top: 0;
+    height: min(calc(var(--safe-top) * 2), calc(var(--safe-top) + 12px));
+    mask-image: linear-gradient(black var(--safe-top), transparent);
+}
+main::after {
+    bottom: 0;
+    --band: min(calc(var(--safe-bottom) * 2), calc(var(--safe-bottom) + 12px));
+    height: var(--band);
+    background-position: 0 calc(var(--band) - 100dvh);
+    mask-image: linear-gradient(to top, black var(--safe-bottom), transparent);
 }
 body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    z-index: 4;
+    inset: 0 0 auto;
+    height: 100lvh;
     background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.85' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
     opacity: .12;
     pointer-events: none;
@@ -47,13 +75,13 @@ body::after {
 a { text-decoration: none; color: inherit; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .skip-link { position: fixed; top: -10rem; background: var(--paper); z-index: 5; padding: 1rem; }
-.skip-link:focus { top: 1rem; left: 1rem; }
+.skip-link:focus { top: calc(var(--safe-top) + 1rem); left: 1rem; }
 h1,h2,h3,h4,p,dl,dd { margin: 0; }
 .cta svg, .baseline svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .summary, .cta, .baseline, .baseline > * { display: flex; align-items: center; }
 .section-nav {
     position: fixed;
-    right: .35rem;
+    right: max(.35rem, env(safe-area-inset-right));
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -85,7 +113,7 @@ h1,h2,h3,h4,p,dl,dd { margin: 0; }
 .section-nav a:hover::before { background: var(--accent); opacity: 1; }
 .section-nav a:focus-visible { outline-offset: -3px; }
 @media (max-width: 768px) {
-    .section-nav { right: 0; }
+    .section-nav { right: env(safe-area-inset-right); }
     .section-nav a { width: 24px; }
 }
 
@@ -93,7 +121,8 @@ h1,h2,h3,h4,p,dl,dd { margin: 0; }
     .section-nav a, .section-nav a::before { transition: none; }
 }
 
-main { margin-inline: var(--edge); }
+main { margin-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right)); }
+#work { padding-bottom: calc(12svh + var(--intro-bottom)); }
 .info-content { min-height: 100svh; display: flex; align-items: center; padding-block: 12vh; }
 #intro {
     --poster-width: min(64vw, 112svh, 1260px);
@@ -121,11 +150,11 @@ h1 svg { display: block; width: 100%; fill: currentColor; overflow: visible; }
     h1 svg { will-change: transform; }
     .first { --travel: -45vw; }
     .last { --travel: 45vw; }
-    @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100dvh) {
+    @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100svh) {
         h1 svg {
             animation: split-name linear both;
             animation-timeline: scroll(root);
-            animation-range: 0px 100dvh;
+            animation-range: 0px var(--intro-height);
         }
         @keyframes split-name {
             from { transform: translateX(0); }
@@ -229,16 +258,17 @@ dt, .scroll { font-weight: 600; }
 @media (max-width: 760px) {
     :root { --edge: 6vw; }
     .info-content { padding-block: 92px 36px; min-height: auto; }
-    #intro { min-height: 100svh; padding-block: 10svh max(13svh, 76px); gap: 6svh; }
+    #work { padding-bottom: calc(36px + var(--intro-bottom)); }
+    #intro { min-height: var(--intro-height); padding-block: 10svh max(13svh, 76px); gap: 6svh; }
     .poster { width: min(82vw, 78svh); }
     @media (orientation: portrait) {
         #intro {
             display: grid;
             grid-template-rows: minmax(42vw, 1fr) auto auto;
             grid-template-columns: 100%;
-            padding-block: max(20px, 3.5svh) max(12px, env(safe-area-inset-bottom));
-            gap: clamp(18px, 3.2svh, 32px);
-            min-height: 100dvh;
+            padding-top: calc(var(--intro-top) + max(20px, var(--intro-height) * .035));
+            padding-bottom: calc(12px + var(--intro-bottom));
+            gap: clamp(18px, var(--intro-height) * .032, 32px);
         }
         .poster { width: 96%; justify-self: center; align-self: stretch; }
         h1 { position: absolute; inset: calc(100% / 6) 0; scale: none; }
@@ -261,9 +291,14 @@ dt, .scroll { font-weight: 600; }
     .skills { grid-template-columns: 1fr; }
     .info-content { justify-content: center; }
 }
-@media (min-width: 540px) and (max-width: 760px) and (orientation: landscape) {
-    #intro { padding-block: 4svh 6px; gap: 3svh; }
-    .summary { flex-direction: row; gap: 16px; }
+@media (min-width: 540px) and (max-width: 760px) and (orientation: landscape),
+       (min-width: 761px) and (hover: none) and (max-height: 599px) {
+    #intro { min-height: var(--intro-height); }
+    .poster { width: min(64vw, calc(var(--intro-height) * .78)); }
+    .avatar-section { width: 27%; left: 97%; }
+    .avatar-content { width: 100%; }
+    #intro { padding-block: calc(var(--intro-height) * .04) calc(6px + var(--intro-bottom)); gap: calc(var(--intro-height) * .03); }
+    .summary { width: 100%; flex-direction: row; gap: 16px; }
     .bio { font-size: 1rem; text-align: left; }
     .baseline { position: static; }
 }
